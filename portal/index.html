@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es-VE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portal de la aerolínea (demo) · Cabina</title>
+<meta name="description" content="Portal de ventas para aerolíneas y operadores: ocupación, manifiestos, conciliación de Pago Móvil, Zelle y USDT, y reportes en CSV.">
+<meta name="theme-color" content="#0B1530">
+<link rel="canonical" href="https://cabina.qiuagency.com/portal/">
+<link rel="icon" href="/assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Portal de la aerolínea (demo) · Cabina">
+<meta property="og:description" content="Portal de ventas para aerolíneas y operadores: ocupación, manifiestos, conciliación de Pago Móvil, Zelle y USDT, y reportes en CSV.">
+<meta property="og:image" content="https://cabina.qiuagency.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/assets/css/cabina.css">
+<link rel="stylesheet" href="/assets/css/portal.css">
+</head>
+<body>
+<div class="demo" role="note"><b>Demo de concepto.</b> Las aerolíneas, los vuelos y los precios son inventados. Aquí no se venden boletos ni se procesan pagos.</div>
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="/" aria-label="Cabina, inicio"><img src="/assets/marca/logo-horizontal-blanco.svg" alt="Cabina" width="137" height="40"></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="/#taquilla">Vuelos</a>
+      <a href="/#privados">Privados</a>
+      <a href="/checkin/">Check-in</a>
+      <a href="/estado/">Estado de vuelos</a>
+      <a href="/#mis-viajes">Mis viajes</a>
+    </nav>
+    <a class="btn btn-ambar btn-chico" href="/#taquilla">Comprar boleto</a>
+  </div>
+</header>
+<main>
+<section class="portal contenedor">
+  <div class="po-cab">
+    <div><span class="eti">Portal de la aerolínea · demo</span><h2 id="poTitulo">Tepuy Air</h2><p id="poFecha"></p></div>
+    <div class="po-ctrl">
+      <label class="campo"><span>Aerolínea</span><select id="poAerolinea"></select></label>
+      <button class="btn btn-borde btn-chico" id="poCSV">Exportar ventas CSV</button>
+    </div>
+  </div>
+
+  <div class="po-kpis" id="poKpis"></div>
+
+  <div class="po-dos">
+    <article class="bloque"><h3>Ventas de los últimos 14 días</h3><div id="poGrafico" class="po-grafico" role="img" aria-label="Gráfico de ventas diarias"></div></article>
+    <article class="bloque"><h3>Cobros por método</h3><div id="poMetodos"></div></article>
+  </div>
+
+  <article class="bloque">
+    <h3>Vuelos de hoy y mañana <small style="font:400 13px var(--txt);color:var(--gris)">Toca un vuelo para ver el manifiesto</small></h3>
+    <div class="po-tabla" id="poVuelos"></div>
+  </article>
+
+  <article class="bloque">
+    <h3>Conciliación de pagos <span class="chip" id="poPend">0 por conciliar</span></h3>
+    <p style="color:var(--gris-2);font-size:14px;margin:-6px 0 14px">Pago Móvil, Zelle y USDT llegan con referencia. Aprueba cuando el dinero aparezca en la cuenta; el pase se activa al aprobar.</p>
+    <div class="po-tabla" id="poPagos"></div>
+  </article>
+
+  <article class="bloque">
+    <h3>Publicar un tramo vacío</h3>
+    <form class="campos po-tramo" id="poTramo" novalidate>
+      <label class="campo"><span>Desde</span><select name="o" id="tvO"></select></label>
+      <label class="campo"><span>Hacia</span><select name="d" id="tvD"></select></label>
+      <label class="campo"><span>Fecha</span><input type="date" name="f" required></label>
+      <label class="campo"><span>Precio del avión (USD)</span><input type="number" name="p" min="100" step="10" placeholder="2900" required></label>
+      <button class="btn btn-ambar" style="align-self:end">Publicar</button>
+    </form>
+    <div id="poTramos" style="margin-top:14px"></div>
+  </article>
+</section>
+
+<dialog id="dlgManifiesto" aria-label="Manifiesto del vuelo">
+  <div class="panel"><div class="panel-cab"><div class="contenedor"><h3 id="manTitulo" style="font-size:18px">Manifiesto</h3>
+    <button class="btn btn-borde btn-chico" id="manCSV" style="margin-left:auto">CSV</button>
+    <button class="cerrar" data-cerrar aria-label="Cerrar" style="margin-left:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+    <div class="panel-cuerpo"><div class="contenedor" id="manCuerpo"></div></div></div>
+</dialog>
+
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/assets/js/portal.js"></script>
+</body>
+</html>

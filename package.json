@@ -1,0 +1,13 @@
+{
+  "name": "cabina",
+  "private": true,
+  "description": "Cabina: taquilla aérea inmersiva para Venezuela (demo de Qiu Agency)",
+  "scripts": {
+    "construir": "sh herramientas/construir.sh",
+    "servir": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  }
+}

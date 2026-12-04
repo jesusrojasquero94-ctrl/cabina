@@ -1,0 +1,26 @@
+.tablero-cab { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 26px; }
+.reloj { text-align: right; }
+.reloj b { font: 500 44px/1 var(--mono); color: var(--ambar-2); display: block; }
+.reloj small { color: var(--gris-2); text-transform: capitalize; }
+.tablero-ctrl { display: grid; grid-template-columns: 240px auto 1fr; gap: 14px; align-items: end; margin-bottom: 18px; }
+.tablero-ctrl .pestanas { background: var(--tinta); border-radius: 999px; border: 1px solid var(--linea); }
+.tablero { background: #05080F; border-radius: 18px; border: 1px solid var(--linea); padding: 10px; overflow-x: auto; }
+.t-fila { display: grid; grid-template-columns: 90px 110px minmax(160px, 1fr) 90px 190px; gap: 10px; align-items: center; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.05); min-width: 680px; }
+.t-cab { font: 500 11.5px var(--mono); letter-spacing: .14em; color: var(--gris); text-transform: uppercase; }
+.flap { display: inline-flex; gap: 2px; }
+.flap i { font: 500 18px/1 var(--mono); font-style: normal; background: #121A2E; color: #F4F1E8; width: 1.05em; height: 1.55em; display: inline-grid; place-items: center; border-radius: 3px; position: relative; overflow: hidden; text-transform: uppercase; }
+.flap i::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.55); }
+.flap i.gira { animation: gira .32s ease-in; }
+@keyframes gira { 0% { transform: rotateX(0); } 50% { transform: rotateX(90deg); filter: brightness(.6); } 100% { transform: rotateX(0); } }
+.est-ok .flap i { color: #6BE3B2; }
+.est-emb .flap i { color: var(--ambar-2); }
+.est-ult .flap i { color: #FF9C90; animation: parpadeo 1.2s steps(2) infinite; }
+.est-dem .flap i { color: var(--aviso); }
+.est-sal .flap i { color: var(--gris); }
+.est-can .flap i { color: #FF6B5A; }
+@keyframes parpadeo { 50% { opacity: .45; } }
+@media (max-width: 760px) {
+  .tablero-ctrl { grid-template-columns: 1fr; }
+  .reloj b { font-size: 30px; }
+  .flap i { font-size: 14px; }
+}

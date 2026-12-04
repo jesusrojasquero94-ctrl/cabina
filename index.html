@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es-VE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cabina: boletos de avión escogiendo tu asiento en 3D · Venezuela</title>
+<meta name="description" content="Cabina es la taquilla aérea inmersiva para Venezuela: vuelos comerciales y privados, asiento escogido viendo la cabina en 3D, pago en bolívares o dólares y embarque con QR.">
+<meta name="theme-color" content="#0B1530">
+<link rel="canonical" href="https://cabina.qiuagency.com/">
+<link rel="icon" href="/assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cabina: escoge tu asiento viendo la cabina">
+<meta property="og:description" content="Vuelos comerciales y privados en Venezuela, con mapa de asientos en 3D y embarque con QR.">
+<meta property="og:image" content="https://cabina.qiuagency.com/og.jpg">
+<meta property="og:url" content="https://cabina.qiuagency.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fuentes/sora-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/cabina.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cabina","url":"https://cabina.qiuagency.com/","applicationCategory":"TravelApplication","inLanguage":"es-VE","description":"Taquilla aérea inmersiva para vuelos comerciales y privados en Venezuela.","creator":{"@type":"Organization","name":"Qiu Agency","url":"https://qiuagency.com/"}}</script>
+</head>
+<body>
+<a class="oculto" href="#taquilla">Saltar a la taquilla</a>
+<div class="demo" role="note"><b>Demo de concepto.</b> Las aerolíneas, los vuelos y los precios son inventados. Aquí no se venden boletos ni se procesan pagos.</div>
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="/" aria-label="Cabina, inicio"><img src="/assets/marca/logo-horizontal-blanco.svg" alt="Cabina" width="137" height="40"></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#taquilla">Vuelos</a>
+      <a href="#privados">Privados</a>
+      <a href="/checkin/">Check-in</a>
+      <a href="/estado/">Estado de vuelos</a>
+      <a href="#" data-abrir="viajes">Mis viajes</a>
+    </nav>
+    <a class="btn btn-ambar btn-chico" href="#taquilla">Comprar boleto</a>
+  </div>
+</header>
+
+<main>
+  <!-- Recorrido 3D guiado por el scroll -->
+  <section class="recorrido" id="recorrido" aria-label="Recorrido: del cielo a tu asiento">
+    <div class="pegado">
+      <canvas id="lienzo" aria-hidden="true"></canvas>
+      <div class="velo"></div>
+      <div class="destello" id="destello"></div>
+
+      <div class="parada activa" data-desde="0" data-hasta="0.16">
+        <span class="eti">Vuelos en Venezuela y el Caribe</span>
+        <h1>Escoge tu asiento viendo la cabina.</h1>
+        <p>Comerciales y privados en un solo lugar. Desliza y entra al avión.</p>
+      </div>
+      <div class="parada" data-desde="0.18" data-hasta="0.36">
+        <span class="eti">Precio claro desde el inicio</span>
+        <h2>Paga en bolívares o en dólares.</h2>
+        <p>Pago Móvil, Zelle, USDT o tarjeta. El total con tasas aparece antes de que escojas, sin sorpresas al final.</p>
+      </div>
+      <div class="parada" data-desde="0.38" data-hasta="0.55">
+        <span class="eti">Ventanilla o pasillo</span>
+        <h2>Mira por tu ventanilla antes de pagar.</h2>
+        <p>Sabrás si te toca el ala, cuánto espacio hay para las piernas y qué tan cerca quedas de la puerta.</p>
+      </div>
+      <div class="parada" data-desde="0.62" data-hasta="0.8">
+        <span class="eti">Asiento 14A · sobre el ala</span>
+        <h2>Siéntate antes de abordar.</h2>
+        <p>La vista 3D te pone en el asiento que escogiste, a la altura de tus ojos.</p>
+      </div>
+      <div class="parada" data-desde="0.84" data-hasta="1.01">
+        <span class="eti">Embarque con QR</span>
+        <h2>Tu pase vive en tu teléfono.</h2>
+        <p>El personal de la puerta escanea tu QR y valida tu asiento en un segundo, incluso sin internet.</p>
+        <div class="acciones"><a class="btn btn-ambar" href="#taquilla">Buscar vuelos</a><a class="btn btn-borde" href="/checkin/">Hacer check-in</a></div>
+      </div>
+
+      <div class="instrumentos" aria-hidden="true">
+        <div>ALTITUD<b id="altitud">35 000 ft</b></div>
+        <div>RUMBO<b id="rumbo">CCS → PMV</b></div>
+      </div>
+      <div class="desliza" id="desliza" aria-hidden="true"><span>Desliza</span><i></i></div>
+      <div class="barra-prog" id="barraProg"></div>
+    </div>
+  </section>
+
+  <!-- Taquilla -->
+  <section class="seccion taquilla" id="taquilla">
+    <div class="contenedor">
+      <div class="cabecera">
+        <span class="eti">La taquilla</span>
+        <h2>¿A dónde vuelas?</h2>
+        <p>Busca un vuelo comercial o cotiza un avión privado. En los dos casos ves el total antes de pagar.</p>
+      </div>
+      <div class="buscador">
+        <div class="pestanas" role="tablist" aria-label="Tipo de vuelo">
+          <button role="tab" aria-selected="true" aria-controls="formComercial" id="tabComercial">Vuelo comercial</button>
+          <button role="tab" aria-selected="false" aria-controls="formPrivado" id="tabPrivado">Vuelo privado</button>
+        </div>
+
+        <form class="form-busqueda" id="formComercial" role="tabpanel" aria-labelledby="tabComercial" novalidate>
+          <div class="opciones-viaje">
+            <label><input type="radio" name="tipo" value="ida" checked> Solo ida</label>
+            <label><input type="radio" name="tipo" value="vuelta"> Ida y regreso</label>
+            <label style="margin-left:auto">Moneda
+              <select name="moneda" id="moneda" style="background:transparent;border:1px solid var(--linea);border-radius:8px;padding:4px 8px"><option value="USD">USD</option><option value="VES">Bs</option></select>
+            </label>
+          </div>
+          <div class="fila-campos">
+            <label class="campo"><span>Origen</span><select name="origen" id="origen" required></select>
+              <button type="button" class="invertir" id="invertir" aria-label="Invertir origen y destino"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg></button>
+            </label>
+            <label class="campo"><span>Destino</span><select name="destino" id="destino" required></select></label>
+            <label class="campo"><span>Salida</span><input type="date" name="ida" id="fechaIda" required></label>
+            <label class="campo" id="campoVuelta" hidden><span>Regreso</span><input type="date" name="vuelta" id="fechaVuelta"></label>
+            <label class="campo"><span>Pasajeros</span>
+              <select name="pax" id="pax">
+                <option value="1">1 adulto</option><option value="2">2 adultos</option><option value="3">3 adultos</option><option value="4">4 adultos</option><option value="5">5 adultos</option><option value="6">6 adultos</option>
+              </select>
+            </label>
+            <button class="btn btn-ambar" type="submit" style="min-height:50px">Buscar vuelos</button>
+          </div>
+          <div class="opciones-viaje"><label>Código promocional <input name="promo" id="promo" placeholder="Opcional" style="background:var(--noche-2);border:1px solid var(--linea);border-radius:8px;padding:6px 10px;width:150px;text-transform:uppercase"></label><small style="color:var(--gris)">Prueba con <span class="mono">CABINA10</span></small></div>
+          <p class="error" id="errorComercial" role="alert"></p>
+        </form>
+
+        <form class="form-busqueda" id="formPrivado" role="tabpanel" aria-labelledby="tabPrivado" hidden novalidate>
+          <div class="opciones-viaje">
+            <label><input type="radio" name="tipoP" value="ida" checked> Solo ida</label>
+            <label><input type="radio" name="tipoP" value="vuelta"> Ida y regreso</label>
+            <label><input type="checkbox" name="mascota"> Viajo con mascota</label>
+          </div>
+          <div class="fila-campos">
+            <label class="campo"><span>Desde</span><select name="origen" id="origenP"></select></label>
+            <label class="campo"><span>Hacia</span><select name="destino" id="destinoP"></select></label>
+            <label class="campo"><span>Fecha</span><input type="date" name="fecha" id="fechaP"></label>
+            <label class="campo"><span>Hora</span><input type="time" name="hora" value="09:00"></label>
+            <label class="campo"><span>Pasajeros</span><select name="pax" id="paxP">
+              <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>12</option><option>14</option></select></label>
+            <button class="btn btn-ambar" type="submit" style="min-height:50px">Cotizar avión</button>
+          </div>
+          <p class="error" id="errorPrivado" role="alert"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo funciona -->
+  <section class="seccion clara" id="como">
+    <div class="contenedor">
+      <div class="cabecera"><span class="eti">Cómo funciona</span><h2>Del buscador a la puerta de embarque, en cuatro pasos.</h2></div>
+      <div class="rejilla r4">
+        <article class="tarjeta"><span class="paso-n">01</span><h3>Busca</h3><p>Rutas nacionales e internacionales con el precio más bajo de cada día a la vista.</p></article>
+        <article class="tarjeta"><span class="paso-n">02</span><h3>Escoge tu asiento en 3D</h3><p>Ves la cabina desde el asiento, la vista por la ventanilla y si quedas sobre el ala.</p></article>
+        <article class="tarjeta"><span class="paso-n">03</span><h3>Paga como prefieras</h3><p>Pago Móvil, Zelle, USDT o tarjeta. Precio en dólares y en bolívares a la tasa del día.</p></article>
+        <article class="tarjeta"><span class="paso-n">04</span><h3>Embarca con QR</h3><p>Check-in en línea, pase en el teléfono y validación en la puerta por el personal del aeropuerto.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Destinos -->
+  <section class="seccion" id="destinos">
+    <div class="contenedor">
+      <div class="cabecera"><span class="eti">Destinos</span><h2>A dónde se vuela desde Venezuela.</h2><p>Precios de ida por persona en tarifa Básica, para los próximos días.</p></div>
+      <div class="rejilla r4" id="listaDestinos"></div>
+    </div>
+  </section>
+
+  <!-- Privados -->
+  <section class="seccion" id="privados" style="background:var(--noche)">
+    <div class="contenedor">
+      <div class="cabecera"><span class="eti">Vuelos privados</span><h2>Un avión para ti, con precio cerrado.</h2><p>Cotiza por categoría con el total incluido: combustible, tripulación y tasas de la demo. Las pistas cortas, como Los Roques y Canaima, se vuelan en turbohélice.</p></div>
+      <div class="rejilla r3" id="listaJets"></div>
+      <div class="cabecera" style="margin-top:72px"><span class="eti">Tramos vacíos</span><h2>Aviones que regresan vacíos, hasta 60 % menos.</h2><p>Cuando un jet vuelve sin pasajeros, su asiento cuesta una fracción. Se reservan en orden de llegada.</p></div>
+      <div class="tarjeta" style="padding:6px" id="listaTramos"></div>
+    </div>
+  </section>
+
+  <!-- Embarque QR -->
+  <section class="seccion clara" id="qr">
+    <div class="contenedor franja-qr">
+      <div>
+        <div class="cabecera" style="margin-bottom:0"><span class="eti">Embarque con QR</span><h2>La puerta valida tu pase en un segundo.</h2>
+          <p>Cada pase lleva un QR firmado. El personal del aeropuerto lo escanea con su teléfono desde el escáner de Cabina, que confirma el vuelo, el asiento y el grupo, y marca al pasajero como abordado.</p></div>
+        <ul class="lista-check" style="color:#4A5370">
+          <li>Detecta pases alterados, de otro vuelo o ya escaneados.</li>
+          <li>Funciona sin internet: la firma se verifica en el mismo teléfono.</li>
+          <li>Cuenta abordados en vivo y exporta el manifiesto en CSV.</li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-claro" style="background:var(--noche);color:#fff" href="/staff/">Abrir el escáner del personal</a><a class="btn btn-borde" style="color:var(--noche);box-shadow:inset 0 0 0 1px #B8BDCB" href="/checkin/">Probar el check-in</a></div>
+      </div>
+      <div class="telefono" aria-hidden="true"><div class="pantalla" id="paseMuestra" style="--fondo-corte:var(--noche);justify-content:center;padding:14px"></div></div>
+    </div>
+  </section>
+
+  <!-- Para aerolíneas -->
+  <section class="seccion" id="aerolineas">
+    <div class="contenedor">
+      <div class="cabecera"><span class="eti">Para aerolíneas y operadores</span><h2>Tu taquilla, tus colores, tu cobranza.</h2><p>Cabina se instala con la marca de cada aerolínea u operador privado. Incluye portal de ventas, conciliación de pagos venezolanos y el escáner de embarque.</p></div>
+      <div class="rejilla r3">
+        <article class="tarjeta"><h3>Portal de ventas</h3><p>Ventas del día, ocupación por vuelo, manifiestos y reportes en CSV para administración.</p><p style="margin-top:16px"><a class="btn btn-borde btn-chico" href="/portal/">Ver el portal demo</a></p></article>
+        <article class="tarjeta"><h3>Cobro local conciliado</h3><p>Pago Móvil y Zelle con referencia, USDT y tarjeta. Cada pago se aprueba y queda atado a su localizador.</p></article>
+        <article class="tarjeta"><h3>Embarque sin papel</h3><p>Pases con QR firmado y escáner para el personal de la puerta, con funcionamiento sin conexión.</p><p style="margin-top:16px"><a class="btn btn-borde btn-chico" href="/estado/">Pantalla de salidas</a></p></article>
+      </div>
+      <div class="tarjeta" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+        <div><h3 style="margin:0">¿Operas una aerolínea o una flota privada?</h3><p style="margin-top:6px">Te mostramos Cabina con tus rutas y tu marca.</p></div>
+        <a class="btn btn-ambar" href="https://wa.me/584248831167?text=Hola%20Qiu%20Agency%2C%20quiero%20ver%20Cabina%20para%20mi%20aerol%C3%ADnea" target="_blank" rel="noopener">Hablar con Qiu Agency</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas -->
+  <section class="seccion clara" id="preguntas">
+    <div class="contenedor faq">
+      <div class="cabecera"><span class="eti">Preguntas</span><h2>Lo que se pregunta antes de volar.</h2></div>
+      <details><summary>¿La vista 3D es igual al avión real?</summary><p>Es una recreación de una cabina de un solo pasillo tipo 737, con 3 filas de Ejecutiva y Económica en 3-3. Cada aerolínea carga la configuración de su flota: filas, salidas de emergencia y posición del ala.</p></details>
+      <details><summary>¿Cuándo puedo hacer el check-in?</summary><p>Desde 48 horas hasta 1 hora antes de la salida en vuelos nacionales, y hasta 2 horas antes en internacionales. Con equipaje de bodega igual debes pasar por el mostrador a entregarlo.</p></details>
+      <details><summary>¿Qué pasa si no tengo internet en el aeropuerto?</summary><p>El pase queda guardado en tu teléfono y se puede imprimir. El escáner del personal verifica la firma del QR sin conexión.</p></details>
+      <details><summary>¿Cómo se calcula el precio en bolívares?</summary><p>Se convierte con la tasa oficial del día al momento de pagar. En esta demo se usa una tasa fija de ejemplo.</p></details>
+      <details><summary>¿El vuelo privado incluye todo?</summary><p>La cotización incluye combustible, tripulación, tasas de aterrizaje y la terminal privada. Pernocta de tripulación y catering especial se cotizan aparte.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div>
+      <img src="/assets/marca/logo-horizontal-blanco.svg" alt="Cabina" width="137" height="40" style="margin-bottom:16px">
+      <p>Vuelos que escoges. Taquilla aérea inmersiva para Venezuela.</p>
+    </div>
+    <div><h4>Viajar</h4><ul><li><a href="#taquilla">Buscar vuelos</a></li><li><a href="#privados">Vuelos privados</a></li><li><a href="/checkin/">Check-in</a></li><li><a href="#" data-abrir="viajes">Mis viajes</a></li></ul></div>
+    <div><h4>Aeropuerto</h4><ul><li><a href="/estado/">Estado de vuelos</a></li><li><a href="/staff/">Escáner del personal</a></li><li><a href="/portal/">Portal de la aerolínea</a></li></ul></div>
+    <div><h4>Cabina</h4><ul><li><a href="/marca/">Manual de marca</a></li><li><a href="/terminos.html">Términos</a></li><li><a href="/privacidad.html">Privacidad</a></li></ul></div>
+    <div class="legal"><span>Sitio desarrollado por <a href="https://qiuagency.com/" style="text-decoration:underline">Qiu Agency</a>, de Qiu Capital Group C.A. RIF: J508801920.</span><span>Demo de concepto · 2026</span></div>
+  </div>
+</footer>
+
+<!-- Panel de compra -->
+<dialog id="dlgTaquilla" aria-label="Compra de boletos">
+  <div class="panel">
+    <div class="panel-cab"><div class="contenedor">
+      <img src="/assets/marca/simbolo-blanco.svg" alt="" width="30" height="30">
+      <ol class="pasos" id="pasos"></ol>
+      <button class="cerrar" data-cerrar aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div></div>
+    <div class="panel-cuerpo"><div class="contenedor" id="pasoCuerpo"></div></div>
+    <div class="pie-panel" id="piePanel" hidden><div class="contenedor">
+      <div class="total"><small id="pieEtiqueta">Total</small><b id="pieTotal">$0</b></div>
+      <button class="btn btn-borde" id="pieAtras">Atrás</button>
+      <button class="btn btn-ambar" id="pieSeguir">Continuar</button>
+    </div></div>
+  </div>
+</dialog>
+
+<!-- Mis viajes -->
+<dialog id="dlgViajes" aria-label="Mis viajes">
+  <div class="panel">
+    <div class="panel-cab"><div class="contenedor"><h3 style="font-size:18px">Mis viajes</h3>
+      <button class="cerrar" data-cerrar aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+    <div class="panel-cuerpo"><div class="contenedor" id="viajesCuerpo"></div></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/assets/js/vendor/qrcode.js"></script>
+<script src="/assets/js/vendor/gsap.min.js"></script>
+<script src="/assets/js/vendor/ScrollTrigger.min.js"></script>
+<script type="module" src="/assets/js/inicio.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Cabina
+
+> Demo de concepto de Qiu Agency: taquilla aérea inmersiva para Venezuela. Vuelos comerciales y privados, selección de asiento viendo la cabina en 3D, pago en bolívares o dólares (Pago Móvil, Zelle, USDT, tarjeta) y embarque con QR firmado validado por el personal del aeropuerto. Las aerolíneas, vuelos y precios son inventados; no se venden boletos.
+
+- [Inicio y taquilla](https://cabina.qiuagency.com/): recorrido 3D, buscador, vuelos privados y tramos vacíos.
+- [Check-in](https://cabina.qiuagency.com/checkin/): localizador + apellido, pase de abordar con QR.
+- [Estado de vuelos](https://cabina.qiuagency.com/estado/): tablero de salidas y llegadas.
+- [Manual de marca](https://cabina.qiuagency.com/marca/): identidad corporativa.
+- Desarrollado por [Qiu Agency](https://qiuagency.com/).

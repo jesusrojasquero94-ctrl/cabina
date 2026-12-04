@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es-VE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escáner de embarque · Cabina para personal del aeropuerto</title>
+<meta name="description" content="Escáner de pases de abordar con QR para el personal de la puerta: valida firma, vuelo, asiento y registra el embarque sin conexión.">
+<meta name="theme-color" content="#0B1530">
+<link rel="canonical" href="https://cabina.qiuagency.com/staff/">
+<link rel="icon" href="/assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Escáner de embarque · Cabina para personal del aeropuerto">
+<meta property="og:description" content="Escáner de pases de abordar con QR para el personal de la puerta: valida firma, vuelo, asiento y registra el embarque sin conexión.">
+<meta property="og:image" content="https://cabina.qiuagency.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/assets/css/cabina.css">
+<link rel="stylesheet" href="/assets/css/staff.css">
+</head>
+<body>
+<div class="demo" role="note"><b>Demo de concepto.</b> Las aerolíneas, los vuelos y los precios son inventados. Aquí no se venden boletos ni se procesan pagos.</div>
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="/" aria-label="Cabina, inicio"><img src="/assets/marca/logo-horizontal-blanco.svg" alt="Cabina" width="137" height="40"></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="/#taquilla">Vuelos</a>
+      <a href="/#privados">Privados</a>
+      <a href="/checkin/">Check-in</a>
+      <a href="/estado/">Estado de vuelos</a>
+      <a href="/#mis-viajes">Mis viajes</a>
+    </nav>
+    <a class="btn btn-ambar btn-chico" href="/#taquilla">Comprar boleto</a>
+  </div>
+</header>
+<main>
+<section class="staff" id="staff">
+  <!-- Acceso -->
+  <div class="st-acceso contenedor" id="vistaAcceso">
+    <div class="cabecera" style="margin-bottom:26px"><span class="eti">Personal del aeropuerto</span><h2>Escáner de embarque</h2>
+      <p>Escanea el QR del pase de cada pasajero en la puerta. Valida la firma, el vuelo y el asiento, y lleva la cuenta de abordados aunque no haya internet.</p></div>
+    <form class="bloque" id="formAcceso" novalidate>
+      <div class="campos">
+        <label class="campo"><span>Tu nombre</span><input name="agente" autocomplete="name" placeholder="Ej. María Pérez" required></label>
+        <label class="campo"><span>PIN de puerta</span><input name="pin" inputmode="numeric" maxlength="4" placeholder="4 dígitos" required><small style="color:var(--gris);font-size:12px;padding-left:4px">Demo: 2468</small></label>
+        <label class="campo ancho"><span>Vuelo que vas a embarcar</span><select name="vuelo" id="selVuelo"></select></label>
+      </div>
+      <label style="display:flex;gap:10px;margin-top:14px;font-size:14px;color:var(--gris-2)"><input type="checkbox" name="libre"> Modo libre: aceptar pases válidos de cualquier vuelo (para pruebas)</label>
+      <p class="error" id="errorAcceso" role="alert" style="margin-top:10px"></p>
+      <button class="btn btn-ambar" type="submit" style="margin-top:16px;width:100%">Abrir el embarque</button>
+    </form>
+  </div>
+
+  <!-- Escáner -->
+  <div class="st-escaner" id="vistaEscaner" hidden>
+    <div class="st-cab">
+      <div><b id="stVuelo">—</b><small id="stRuta">—</small></div>
+      <div class="st-cont"><b id="stAbordados">0</b><small>de <span id="stTotal">0</span> abordados</small></div>
+    </div>
+    <div class="st-grupo">
+      <span>Grupo llamado</span>
+      <div class="st-grupos" id="stGrupos" role="group" aria-label="Grupo de embarque llamado"></div>
+    </div>
+
+    <div class="st-camara" id="stCamara">
+      <video id="video" playsinline muted></video>
+      <canvas id="cuadro" hidden></canvas>
+      <div class="st-marco" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="st-linea"></span></div>
+      <div class="st-sin" id="stSinCamara">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>
+        <button class="btn btn-ambar" id="btnCamara">Activar cámara</button>
+        <small>Apunta al QR del pase. Funciona con la cámara trasera del teléfono.</small>
+      </div>
+      <button class="st-linterna" id="btnLinterna" hidden aria-label="Encender linterna"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6l-1 7h4l-8 13 2-9H8z"/></svg></button>
+    </div>
+
+    <div class="st-resultado" id="stResultado" aria-live="assertive" hidden></div>
+
+    <div class="st-acciones">
+      <label class="btn btn-borde btn-chico" for="subirQR">Subir foto del QR<input type="file" id="subirQR" accept="image/*" hidden></label>
+      <button class="btn btn-borde btn-chico" id="btnManual">Escribir localizador</button>
+      <button class="btn btn-borde btn-chico" id="btnMuestra">Pase de muestra</button>
+    </div>
+
+    <form class="bloque st-manual" id="formManual" hidden novalidate>
+      <div class="campos"><label class="campo"><span>Localizador</span><input name="pnr" maxlength="6" style="text-transform:uppercase" required></label><label class="campo"><span>Apellido</span><input name="apellido" required></label></div>
+      <button class="btn btn-ambar btn-chico" style="margin-top:12px">Validar</button>
+    </form>
+
+    <div class="st-lista">
+      <div class="st-lista-cab"><h3>Registro de la puerta</h3><div><button class="btn btn-borde btn-chico" id="btnCSV">Manifiesto CSV</button> <button class="btn btn-borde btn-chico" id="btnCerrar">Cerrar embarque</button></div></div>
+      <ol id="stRegistro"></ol>
+    </div>
+    <p class="st-pie"><span id="stAgente"></span> · <span id="stRed"></span> · <a href="/staff/" id="salir">Cambiar de vuelo</a></p>
+  </div>
+
+  <dialog id="dlgMuestra" aria-label="Pase de muestra">
+    <div class="bloque" style="max-width:420px;margin:auto;background:var(--noche)">
+      <h3>Pase de muestra <button class="cerrar" data-cerrar aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+      <p style="color:var(--gris-2);font-size:14px;margin-bottom:14px">Escanéalo con otro teléfono, o valídalo directo aquí.</p>
+      <div id="muestraQR" style="background:#fff;border-radius:14px;padding:12px;max-width:260px;margin:0 auto"></div>
+      <div style="display:grid;gap:8px;margin-top:16px">
+        <button class="btn btn-ambar" data-probar="ok">Validar este pase</button>
+        <button class="btn btn-borde" data-probar="otro">Probar un pase de otro vuelo</button>
+        <button class="btn btn-borde" data-probar="falso">Probar un pase alterado</button>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/js/vendor/jsQR.js"></script>
+<script src="/assets/js/vendor/qrcode.js"></script>
+<script type="module" src="/assets/js/staff.js"></script>
+</body>
+</html>
