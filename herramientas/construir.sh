@@ -5,5 +5,5 @@ set -e
 cd "$(dirname "$0")/.."
 rm -rf assets/js/partes
 npx esbuild src/inicio.js src/checkin.js src/staff.js src/estado.js src/portal.js src/marca.js \
-  --bundle --splitting --format=esm --minify --target=es2020 \
+  --bundle --splitting --format=esm --minify --target=es2022 \
   --outdir=assets/js --chunk-names=partes/[name]-[hash] --legal-comments=none

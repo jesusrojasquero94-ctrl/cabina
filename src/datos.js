@@ -188,3 +188,14 @@ export function fechaLarga(iso) {
 export function fechaCorta(iso) {
   return new Date(iso + 'T12:00:00').toLocaleDateString('es-VE', { day: '2-digit', month: 'short' }).replace('.', '');
 }
+
+// Asientos ocupados de un vuelo (estable para el mismo vuelo)
+export function ocupacion(vuelo, minLibres = 30) {
+  const r = azar(vuelo.id);
+  const todos = [];
+  for (let f = 1; f <= 27; f++) (f <= 3 ? ['A', 'C', 'D', 'F'] : ['A', 'B', 'C', 'D', 'E', 'F']).forEach(l => todos.push(`${f}${l}`));
+  const ocupar = todos.length - Math.max(vuelo.libres * 2, minLibres);
+  const set = new Set();
+  todos.sort(() => r() - 0.5).slice(0, ocupar).forEach(id => set.add(id));
+  return set;
+}

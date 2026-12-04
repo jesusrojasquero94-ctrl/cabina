@@ -46,6 +46,13 @@ export function crearVista(lienzo) {
       if (!animando) { animando = 1; animar(); }
     },
     ajustar,
+    // para renders fijos (herramientas/render.py)
+    mostrarYa(id, ocupados = new Set()) {
+      cab.pintar({ ocupados, elegido: id });
+      const v = vistaDesdeAsiento(id);
+      desde.copy(v.ojo); hacia.copy(v.mira); posObj.copy(v.ojo); miraObj.copy(v.mira);
+      pintarCuadro();
+    },
   };
 }
 

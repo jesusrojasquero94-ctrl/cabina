@@ -10,32 +10,39 @@ const HOY = hoyISO();
 const manana = sumarDias(HOY, 1);
 function sumarDias(iso, n) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
 
-/* ---------------- Recorrido ---------------- */
+/* ---------------- Recorrido por cuadros ---------------- */
 (async function recorrido() {
   const seccion = $('#recorrido');
-  const paradas = $$('.parada', seccion);
+  const momentos = $$('.momento', seccion);
   const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const marcar = p => {
-    paradas.forEach(el => el.classList.toggle('activa', p >= +el.dataset.desde && p < +el.dataset.hasta));
+    momentos.forEach(el => { const [d, h] = el.dataset.r.split(',').map(Number); el.classList.toggle('activo', p >= d && p < h); });
     $('#barraProg').style.width = (p * 100).toFixed(2) + '%';
     $('#desliza').style.opacity = p > 0.02 ? 0 : 1;
-    $('#altitud').textContent = p < 0.58 ? `${(35000 - Math.round(p * 4000 / 100) * 100).toLocaleString('es-VE')} ft` : 'Cabina';
-    $('#rumbo').textContent = p < 0.58 ? 'CCS → PMV' : 'Fila 14 · 14A';
+    $('#altitud').textContent = p < 0.4 ? `${(35000 - Math.round(p * 6000 / 100) * 100).toLocaleString('es-VE')} ft` : p < 0.88 ? 'Cabina' : 'Planta';
+    $('#rumbo').textContent = p < 0.4 ? 'CCS → PMV' : p < 0.88 ? 'Fila 14 · 14A' : '27 filas · 156 asientos';
   };
-  if (reducido || !window.gsap) {
-    document.documentElement.classList.add('sin-webgl');
-    return;
-  }
-  let api = null;
-  try {
-    const { iniciarRecorrido } = await import('./escena.js');
-    api = iniciarRecorrido({ lienzo: $('#lienzo'), seccion, destello: $('#destello') });
-  } catch (e) { console.warn('Recorrido 3D no disponible', e); }
-  if (!api) { document.documentElement.classList.add('sin-webgl'); return; }
-  gsap.registerPlugin(ScrollTrigger);
-  ScrollTrigger.create({ trigger: seccion, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => { api.fijar(s.progress); marcar(s.progress); } });
-  marcar(0);
+  if (reducido) { document.documentElement.classList.add('sin-mov'); marcar(0); return; }
+  let manifiesto;
+  try { manifiesto = await fetch('/assets/recorrido/recorrido.json').then(r => r.json()); } catch { document.documentElement.classList.add('sin-mov'); return; }
+  const { iniciarSecuencia } = await import('./secuencia.js');
+  const api = iniciarSecuencia({ lienzo: $('#secuencia'), seccion, manifiesto });
+  const leer = () => {
+    const r = seccion.getBoundingClientRect();
+    const total = seccion.offsetHeight - innerHeight;
+    const p = Math.max(0, Math.min(1, -r.top / total));
+    api.fijar(p); marcar(p);
+  };
+  addEventListener('scroll', leer, { passive: true });
+  addEventListener('resize', leer);
+  leer();
 })();
+
+/* ---------------- La cabina, en vivo ---------------- */
+import('./taquilla.js').then(({ iniciarTaquilla }) => iniciarTaquilla({
+  manana,
+  alComprar: ({ vuelo, tarifa, asientos, pax }) => abrirTaquilla({ modo: 'comercial', origen: vuelo.origen, destino: vuelo.destino, fecha: vuelo.fecha, fechaVuelta: null, pax, promo: false, preVuelo: vuelo, preTarifa: tarifa, preAsientos: asientos }),
+}));
 
 /* ---------------- Buscador ---------------- */
 const fC = $('#formComercial'), fP = $('#formPrivado');
@@ -103,7 +110,7 @@ $('#listaDestinos').addEventListener('click', e => {
   if (!b) return;
   $('#tabComercial').click();
   $('#origen').value = 'CCS'; $('#destino').value = b.dataset.destino;
-  $('#taquilla').scrollIntoView({ behavior: 'smooth' });
+  $('#buscar').scrollIntoView({ behavior: 'smooth' });
   setTimeout(() => fC.requestSubmit(), 500);
 });
 pintarDestinos();
@@ -150,6 +157,11 @@ function abrirTaquilla(base) {
     ? ['vuelo', ...(E.fechaVuelta ? ['regreso'] : []), 'asiento', 'pasajeros', 'pago', 'listo']
     : ['avion', 'pasajeros', 'pago', 'listo'];
   if (E.jet) E.paso = 1;
+  if (base.preVuelo) {
+    E.vuelo = base.preVuelo; E.tarifa = base.preTarifa; E.asientos = base.preAsientos.slice();
+    E.pasos = ['asiento', 'pasajeros', 'pago', 'listo'];
+    E.paso = 1;
+  }
   dlg.showModal();
   document.body.style.overflow = 'hidden';
   mostrarPaso();

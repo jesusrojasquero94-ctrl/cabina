@@ -11,7 +11,7 @@ Taquilla aérea inmersiva para Venezuela: vuelos comerciales y privados, asiento
 
 | Ruta | Qué es |
 | --- | --- |
-| `/` | Recorrido 3D guiado por el scroll (avión al amanecer → ventanilla → cabina → mapa de asientos), buscador comercial y privado, destinos, jets, tramos vacíos, preguntas. |
+| `/` | Recorrido por cuadros guiado por el scroll, como Tribuna: 180 cuadros de un video hecho con Higgsfield (Kling 4.0) — el avión al amanecer, la ventanilla, el ala, el pasillo y la cabina vista desde arriba. Luego «La cabina, en vivo»: la planta del avión (foto de Higgsfield) con zonas tocables, la foto desde cada zona, los asientos exactos y la compra. |
 | `/` → taquilla | Compra completa: calendario de precios, tarifas Básica/Clásica/Flex, mapa de asientos con vista 3D desde el asiento y vista por la ventanilla (con ala en filas 10–17), pasajeros, extras, pago (Pago Móvil, Zelle, USDT, tarjeta), pases con QR firmado, calendario `.ics`, WhatsApp, impresión. |
 | `/checkin/` | Check-in con localizador + apellido, declaraciones y pase de abordar. Tiene una reserva de prueba. |
 | `/staff/` | Escáner del personal de la puerta: PIN, vuelo, cámara (BarcodeDetector o jsQR), foto del QR, búsqueda manual, grupos de embarque, detección de pases alterados, de otro vuelo o repetidos, contador, manifiesto CSV y cierre de embarque. Funciona sin conexión. PIN demo: `2468`. |
@@ -22,6 +22,13 @@ Taquilla aérea inmersiva para Venezuela: vuelos comerciales y privados, asiento
 ## Cómo funciona el QR
 
 Cada pase lleva `CBN1.<datos en base64url>.<firma HMAC-SHA256 recortada>`. El escáner verifica la firma en el mismo teléfono, así que no necesita internet. En la demo la clave está en el navegador; en producción la firma se hace en el servidor con ECDSA y el escáner solo guarda la clave pública.
+
+## Imágenes
+
+- `assets/recorrido/`: cuadros del recorrido (`b/` 960 px, `hd/` 1600 px), `planta.webp` y `planta.json` con las zonas tocables.
+- `assets/vistas/`: foto desde cada zona (ejecutiva, adelante, ala, salida, cola, pasillo).
+- Todas son recreaciones generadas con Higgsfield (Nano Banana Pro y Kling 4.0). Los originales están en la rama `insumos`.
+- Para rehacerlas: `sh herramientas/video_a_cuadros.sh video.mp4 origen` y `python3 herramientas/preparar_imagenes.py origen`.
 
 ## Desarrollo
 

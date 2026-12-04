@@ -141,6 +141,7 @@ export function iniciarRecorrido({ lienzo, seccion, destello, alProgreso }) {
 
   return {
     fijar(v) { objetivo = v; alProgreso && alProgreso(v); },
+    fijarYa(v) { objetivo = progreso = v; },
     renderer,
   };
 }

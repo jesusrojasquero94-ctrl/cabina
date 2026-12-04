@@ -1,7 +1,7 @@
 /* Cabina: caché sin conexión.
    Fuentes, imágenes y scripts con nombre fijo por versión: primero la caché.
    Páginas: primero la red, con la caché de respaldo si no hay señal (útil en la puerta de embarque). */
-var VERSION = 'cabina-v1';
+var VERSION = 'cabina-v2';
 var ESTATICOS = VERSION + '-estaticos', PAGINAS = VERSION + '-paginas';
 var INICIO = ['/', '/checkin/', '/staff/', '/estado/', '/assets/css/cabina.css', '/assets/css/staff.css', '/assets/js/vendor/qrcode.js', '/assets/js/vendor/jsQR.js', '/assets/marca/logo-horizontal-blanco.svg'];
 

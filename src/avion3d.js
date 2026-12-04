@@ -21,8 +21,9 @@ export function construirAvion() {
     perfil.push(new THREE.Vector2(Math.max(r, 0.02), t * L - L / 2));
   }
   const fus = new THREE.Mesh(new THREE.LatheGeometry(perfil, 48), blanco);
-  fus.rotation.z = -Math.PI / 2; // nariz hacia +X
+  fus.rotation.z = Math.PI / 2; // nariz hacia +X
   fus.scale.set(1, 1, 0.98);
+  fus.userData.fuselaje = true;
   avion.add(fus);
 
   // franja de marca: panza noche y línea ámbar
@@ -71,11 +72,13 @@ export function construirAvion() {
     a.position.set(2.6, -0.9, s * 1.2);
     a.rotateZ(0); // diedro leve
     a.rotation.y = s * 0.06;
+    a.userData.ala = true;
     avion.add(a);
     // winglet ámbar
     const wl = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.0, 0.16), ambar);
     wl.position.set(-1.6, 0.2, s * 16.9);
     wl.rotation.z = 0.35;
+    wl.userData.ala = true;
     avion.add(wl);
     // motor
     const mot = new THREE.Group();
@@ -90,6 +93,7 @@ export function construirAvion() {
     const pilon = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.8, 0.22), blanco);
     pilon.position.set(-0.2, 0.75, 0); mot.add(pilon);
     mot.position.set(2.3, -2.0, s * 5.4);
+    mot.userData.ala = true;
     avion.add(mot);
   });
 
